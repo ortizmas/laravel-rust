@@ -5,9 +5,9 @@ use laravel::prelude::*;
 use crate::models::Post;
 
 #[laravel::input(fills = Post)]
-#[validate(authenticated)]
+#[validate(anyone)]
 pub struct NewPost {
-    #[validate(required, max_length(255))]
+    #[validate(required, max_length(255), unique(Post::title))]
     pub title: String,
     #[validate(required)]
     pub body: String,

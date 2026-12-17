@@ -22,6 +22,13 @@ export default function Index({ posts }: Props) {
                 <Form action="/posts" method="post" resetOnSuccess className="flex flex-col gap-4">
                     {({ errors, processing }) => (
                         <>
+                            {Object.keys(errors).length > 0 && (
+                                <ul className="errors text-sm text-red-600">
+                                    {Object.entries(errors).map(([field, message]) => (
+                                        <li key={field}>{message}</li>
+                                    ))}
+                                </ul>
+                            )}
                             <div className="flex flex-col gap-1">
                                 <input
                                     type="text"
