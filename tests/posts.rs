@@ -77,3 +77,13 @@ async fn guests_cannot_create_posts(app: Application) {
 
     app.assert_database_count("posts", 0).await;
 }
+
+#[laravel::test]
+async fn guests_are_redirected_to_login_when_creating_posts(app: Application) {
+    app.post("/posts")
+        .form([("title", "Olá mundo"), ("body", "Primeiro post.")])
+        .await
+        .assert_redirect_to("/login");
+
+    app.assert_database_count("posts", 0).await;
+}
