@@ -29,6 +29,7 @@ Put reusable components in `resources/js/components/`, layouts in `resources/js/
 
 ## React, Inertia v3 & Tailwind v4 Conventions
 
+- Follow the app's design system described in `AGENTS.md` (Design System): semantic tokens from `resources/css/app.css`, components from `resources/js/components/ui.tsx`, and `AppLayout`/`AuthLayout`. Extend those files rather than styling a page from scratch.
 - Type every page component's props explicitly to match the Rust `props! { ... }` payload.
 - Always use Inertia's `<Link>` component (not `<a>` tags) for internal links so navigation stays client-side.
 - Prefer Inertia's `<Form>` component from `@inertiajs/react` for form submissions (it handles CSRF, validation errors, `processing`, and resets cleanly). Use `useForm` only when you need programmatic control, and never submit raw `<form>` elements without Inertia.

@@ -1,101 +1,83 @@
-import { Form, Head, Link } from '@inertiajs/react';
+import { Form } from '@inertiajs/react';
 
-const inputClass = 'rounded-sm border border-[#e3e3e0] bg-white px-3 py-2 dark:border-[#3E3E3A] dark:bg-[#161615]';
+import { Button, Field, Input, TextLink } from '../../components/ui';
+import AuthLayout from '../../layouts/AuthLayout';
 
 export default function Register() {
     return (
-        <>
-            <Head title="Criar conta" />
+        <AuthLayout
+            title="Criar conta"
+            description="Leva menos de um minuto para começar a publicar."
+            footer={
+                <>
+                    Já tem conta? <TextLink href="/login">Entrar</TextLink>
+                </>
+            }
+        >
+            <Form
+                action="/register"
+                method="post"
+                resetOnError={['password', 'password_confirmation']}
+                className="flex flex-col gap-5"
+            >
+                {({ errors, processing }) => (
+                    <>
+                        <Field label="Nome" htmlFor="name" error={errors.name}>
+                            <Input
+                                id="name"
+                                type="text"
+                                name="name"
+                                autoComplete="name"
+                                required
+                                autoFocus
+                                aria-invalid={Boolean(errors.name)}
+                            />
+                        </Field>
 
-            <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-6 bg-[#FDFDFC] p-6 text-[#1b1b18] dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
-                <h1 className="text-2xl font-semibold">Criar conta</h1>
+                        <Field label="E-mail" htmlFor="email" error={errors.email}>
+                            <Input
+                                id="email"
+                                type="email"
+                                name="email"
+                                autoComplete="email"
+                                placeholder="voce@exemplo.com"
+                                required
+                                aria-invalid={Boolean(errors.email)}
+                            />
+                        </Field>
 
-                <Form
-                    action="/register"
-                    method="post"
-                    resetOnError={['password', 'password_confirmation']}
-                    className="flex flex-col gap-4"
-                >
-                    {({ errors, processing }) => (
-                        <>
-                            <div className="flex flex-col gap-1">
-                                <label htmlFor="name" className="text-sm font-medium">
-                                    Nome
-                                </label>
-                                <input
-                                    id="name"
-                                    type="text"
-                                    name="name"
-                                    autoComplete="name"
-                                    required
-                                    autoFocus
-                                    className={inputClass}
-                                />
-                                {errors.name && <p className="text-sm text-red-600">{errors.name}</p>}
-                            </div>
+                        <Field label="Senha" htmlFor="password" error={errors.password}>
+                            <Input
+                                id="password"
+                                type="password"
+                                name="password"
+                                autoComplete="new-password"
+                                required
+                                aria-invalid={Boolean(errors.password)}
+                            />
+                        </Field>
 
-                            <div className="flex flex-col gap-1">
-                                <label htmlFor="email" className="text-sm font-medium">
-                                    E-mail
-                                </label>
-                                <input
-                                    id="email"
-                                    type="email"
-                                    name="email"
-                                    autoComplete="email"
-                                    required
-                                    className={inputClass}
-                                />
-                                {errors.email && <p className="text-sm text-red-600">{errors.email}</p>}
-                            </div>
+                        <Field
+                            label="Confirmar senha"
+                            htmlFor="password_confirmation"
+                            error={errors.password_confirmation}
+                        >
+                            <Input
+                                id="password_confirmation"
+                                type="password"
+                                name="password_confirmation"
+                                autoComplete="new-password"
+                                required
+                                aria-invalid={Boolean(errors.password_confirmation)}
+                            />
+                        </Field>
 
-                            <div className="flex flex-col gap-1">
-                                <label htmlFor="password" className="text-sm font-medium">
-                                    Senha
-                                </label>
-                                <input
-                                    id="password"
-                                    type="password"
-                                    name="password"
-                                    autoComplete="new-password"
-                                    required
-                                    className={inputClass}
-                                />
-                                {errors.password && <p className="text-sm text-red-600">{errors.password}</p>}
-                            </div>
-
-                            <div className="flex flex-col gap-1">
-                                <label htmlFor="password_confirmation" className="text-sm font-medium">
-                                    Confirmar senha
-                                </label>
-                                <input
-                                    id="password_confirmation"
-                                    type="password"
-                                    name="password_confirmation"
-                                    autoComplete="new-password"
-                                    required
-                                    className={inputClass}
-                                />
-                            </div>
-
-                            <button
-                                type="submit"
-                                disabled={processing}
-                                className="rounded-sm bg-[#1b1b18] px-5 py-2 text-sm text-white hover:bg-black disabled:opacity-50 dark:bg-[#eeeeec] dark:text-[#1C1C1A]"
-                            >
-                                {processing ? 'Criando...' : 'Criar conta'}
-                            </button>
-                        </>
-                    )}
-                </Form>
-
-                <p className="text-sm text-[#706f6c] dark:text-[#A1A09A]">
-                    Já tem conta?{' '}
-                    <Link href="/login" className="text-[#1b1b18] underline underline-offset-4 dark:text-[#EDEDEC]">
-                        Entrar
-                    </Link>
-                </p>
-            </main>
-        </>
+                        <Button type="submit" disabled={processing} className="w-full">
+                            {processing ? 'Criando...' : 'Criar conta'}
+                        </Button>
+                    </>
+                )}
+            </Form>
+        </AuthLayout>
     );
 }

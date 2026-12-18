@@ -1,37 +1,41 @@
-import { Form, Link, usePage } from '@inertiajs/react';
+import { Form, usePage } from '@inertiajs/react';
 
 import type { SharedProps } from '../types';
+import { LogoutIcon } from './icons';
+import { Avatar, Button, ButtonLink } from './ui';
 
 export default function AuthNav() {
     const { auth } = usePage<SharedProps>().props;
 
     if (!auth.user) {
         return (
-            <nav className="flex items-center gap-4 text-sm">
-                <Link href="/login" className="underline underline-offset-4">
+            <nav className="flex items-center gap-1 sm:gap-2">
+                <ButtonLink href="/login" variant="ghost">
                     Entrar
-                </Link>
-                <Link href="/register" className="underline underline-offset-4">
-                    Criar conta
-                </Link>
+                </ButtonLink>
+                <ButtonLink href="/register">Criar conta</ButtonLink>
             </nav>
         );
     }
 
     return (
-        <nav className="flex items-center gap-4 text-sm">
-            <span className="text-[#706f6c] dark:text-[#A1A09A]">Olá, {auth.user.name}</span>
+        <div className="flex items-center gap-3">
+            <Avatar name={auth.user.name} />
+            <div className="hidden leading-tight sm:block">
+                <p className="text-sm font-medium">{auth.user.name}</p>
+                <p className="text-xs text-fg-muted">{auth.user.email}</p>
+            </div>
+
+            <span className="hidden h-6 w-px bg-line sm:block" />
+
             <Form action="/logout" method="post">
                 {({ processing }) => (
-                    <button
-                        type="submit"
-                        disabled={processing}
-                        className="underline underline-offset-4 disabled:opacity-50"
-                    >
-                        Sair
-                    </button>
+                    <Button type="submit" variant="ghost" disabled={processing} aria-label="Sair">
+                        <LogoutIcon className="size-4" />
+                        <span className="hidden sm:inline">Sair</span>
+                    </Button>
                 )}
             </Form>
-        </nav>
+        </div>
     );
 }
